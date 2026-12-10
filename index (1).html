@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="An interactive 3D mathematics and mechanics workspace. Construct points, lines, planes, vectors and solids, and explore spatial relationships."><meta name="theme-color" content="#090f1d">
+<title>Spatial Lab — 3D Math & Mechanics</title>
+<style>
+:root{--bg:#090f1d;--panel:#111b2d;--panel2:#17243a;--line:#2b3c59;--text:#edf4ff;--muted:#9aacc7;--mint:#67e3c0;--blue:#78a9ff;--gold:#ffc477;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;color:var(--text);background:#1a2942;border:1px solid var(--line);border-radius:9px;padding:8px 10px}button:hover,button.active{border-color:var(--mint);background:#20433f}input,select,textarea{width:100%;color:var(--text);background:#0b1425;border:1px solid var(--line);border-radius:8px;padding:8px;min-width:0}label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}.app{max-width:1700px;margin:auto;padding:14px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.brand{display:flex;align-items:center;gap:11px}.logo{background:linear-gradient(135deg,var(--mint),var(--blue));color:#07111d;font-weight:900;font-size:22px;border-radius:12px;width:42px;height:42px;display:grid;place-items:center}.brand h1{margin:0;font-size:20px;letter-spacing:.06em}.brand p{margin:1px 0;color:var(--muted);font-size:12px}.topactions{display:flex;gap:7px;flex-wrap:wrap}.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:10px}.tab{white-space:nowrap}.tab.active{background:#20433f;border-color:var(--mint)}.layout{display:grid;grid-template-columns:225px minmax(320px,1fr) 290px;gap:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px;min-width:0}.panel h2{font-size:12px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin:0 0 10px}.section{border-top:1px solid var(--line);margin-top:13px;padding-top:13px}.tools{display:grid;grid-template-columns:1fr 1fr;gap:7px}.tools button{min-height:39px}.hint,.muted{color:var(--muted);font-size:12px}.stage{padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:650px}.stagebar{padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.stagebar strong{font-size:13px}.stagebar .actions{display:flex;gap:6px;flex-wrap:wrap}.stagebar button{font-size:12px;padding:7px 9px}#scene canvas{position:absolute;left:0;top:0;display:block}#scene{position:relative;overflow:hidden;height:550px;width:100%;display:block;background:radial-gradient(ellipse at 50% 35%,#1b2d4a,#09111f 75%);touch-action:none}.status{padding:9px 12px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.field{margin:8px 0}.row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.row.two{grid-template-columns:repeat(2,1fr)}.wide{width:100%;margin-top:7px}.result{background:#0a1424;border:1px solid var(--line);border-radius:9px;padding:10px;margin-top:8px;font-size:12px;white-space:pre-wrap;min-height:45px;overflow-wrap:anywhere}.objects{display:grid;gap:5px;max-height:170px;overflow:auto}.obj{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:6px 8px;background:#0a1424;border:1px solid var(--line);border-radius:8px;font-size:12px}.obj button{padding:3px 7px}.obj.selected{border-color:var(--mint)}.hidden{display:none!important}.badge{font-size:10px;color:var(--mint);border:1px solid #356b61;padding:2px 6px;border-radius:20px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.danger{color:var(--red)}.footer{font-size:11px;color:var(--muted);margin:12px 2px}.subpanel{background:#0c1628;border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}.check{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px}.check input{width:auto}.modecontent{display:none}.modecontent.active{display:block}.pill{display:inline-block;padding:3px 7px;border-radius:20px;background:#1c3049;color:#b9c9e2;font-size:10px;margin:2px}
+@media(max-width:1050px){.layout{grid-template-columns:200px minmax(280px,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.right>div{min-width:0}.right .section{margin-top:0}}
+@media(max-width:680px){.app{padding:8px}.top{align-items:flex-start}.topactions{max-width:45%}.topactions button{font-size:11px;padding:6px}.layout{grid-template-columns:1fr}.stage{order:0;min-height:450px}.left{order:1}.right{order:2;grid-template-columns:1fr}#scene{height:390px}.tools{grid-template-columns:repeat(3,1fr)}.tools button{font-size:11px;padding:7px 3px}.brand h1{font-size:17px}}
+</style>
+</head>
+<body><div class="app">
+<header class="top"><div class="brand"><div class="logo">∠</div><div><h1>SPATIAL <span style="color:var(--mint)">LAB</span></h1><p>3D Mathematics & Mechanics Interactive Workspace</p></div></div><div class="topactions"><button id="saveBtn">Save project</button><button id="loadBtn">Load project</button><button id="exportBtn">Export image</button><input id="fileLoad" type="file" accept=".json" class="hidden"></div></header>
+<nav class="tabs"><button class="tab active" data-mode="geometry">3D Construction</button><button class="tab" data-mode="relations">Relations & Constraints</button><button class="tab" data-mode="mechanics">Mechanics Lab</button><button class="tab" data-mode="solver">Smart Solver</button></nav>
+<div class="layout">
+<aside class="panel left">
+<div class="modecontent active" id="mode-geometry"><h2>Construction tools</h2><div class="tools">
+<button data-tool="select" class="active">↖ Select</button><button data-tool="point">• Point</button><button data-tool="line">／ Line</button><button data-tool="segment">Segment</button><button data-tool="ray">Ray</button><button data-tool="plane">▱ Plane</button><button data-tool="vector">➜ Vector</button><button data-tool="cube">⬡ Cube</button><button data-tool="cuboid">Cuboid</button><button data-tool="sphere">Sphere</button><button data-tool="cylinder">Cylinder</button><button data-tool="cone">Cone</button><button data-tool="pyramid">Pyramid</button><button data-tool="prism">Tri. Prism</button>
+</div><p class="hint" id="toolHint">Choose a tool, enter all required coordinates below, then press Create. Nothing is drawn until you confirm.</p>
+<div class="subpanel" id="coordinateBuilder">
+<b id="builderTitle">Create a point</b>
+<div id="coordinateFields"></div>
+<button id="buildFromCoordinates" class="wide">Create in 3D</button>
+<div id="builderFeedback" class="result">Choose a construction tool to enter its coordinates.</div>
+</div>
+<div class="section"><h2>Display</h2><div class="tools"><button id="gridBtn">Grid: ON</button><button id="axesBtn">Axes: ON</button><button id="labelsBtn">Labels: ON</button><button id="homeBtn">Reset camera</button><button id="undoBtn">Undo</button><button id="redoBtn">Redo</button></div></div>
+<div class="section"><h2>Scene objects</h2><div id="objectList" class="objects"><span class="muted">No objects yet</span></div><button id="clearBtn" class="wide danger">Clear scene</button></div></div>
+<div class="modecontent" id="mode-relations"><h2>Relationship builder</h2><p class="hint">Choose two existing objects to inspect their spatial relationship.</p><div class="field"><label>First object</label><select id="relA"></select></div><div class="field"><label>Relationship</label><select id="relType"><option value="auto">Auto detect</option><option>Parallel</option><option>Perpendicular</option><option>Intersecting</option><option>Distance</option><option>Angle</option></select></div><div class="field"><label>Second object</label><select id="relB"></select></div><button id="analyzeBtn" class="wide">Analyze relationship</button><div id="relationResult" class="result">Results and working will appear here.</div>
+<div class="section"><h2>Constraints</h2><div class="field"><label>Constraint type</label><select id="constraintType"><option>Parallel lines</option><option>Perpendicular lines</option><option>Equal length</option><option>Fixed distance (points)</option></select></div><button id="applyConstraint" class="wide">Check / apply constraint</button><div id="constraintResult" class="result">Select suitable objects above, then check a constraint.</div></div>
+<div class="section"><h2>Compare</h2><p class="hint">Select two objects and use comparison to show their key properties side by side.</p><button id="compareBtn" class="wide">Compare selected pair</button><div id="compareResult" class="result">No comparison yet.</div></div></div>
+<div class="modecontent" id="mode-mechanics"><h2>Mechanics tools</h2><div class="subpanel"><b>Force vector</b><div class="field"><label>Force magnitude (N)</label><input id="forceMag" type="number" value="10" step="any"></div><div class="row"><div><label>Fx</label><input id="forceX" type="number" value="6"></div><div><label>Fy</label><input id="forceY" type="number" value="8"></div><div><label>Fz</label><input id="forceZ" type="number" value="0"></div></div><button id="addForce" class="wide">Add force vector</button></div>
+<div class="subpanel"><b>Inclined plane</b><div class="field"><label>Inclination angle (°)</label><input id="incline" type="number" value="30"></div><div class="field"><label>Mass (kg)</label><input id="mass" type="number" value="5"></div><div class="field"><label>Coefficient of friction μ</label><input id="mu" type="number" value="0.2" step=".01"></div><button id="calcIncline" class="wide">Calculate forces</button><div id="inclineResult" class="result">Enter values to resolve weight, normal reaction and friction.</div></div>
+<div class="subpanel"><b>Moments & equilibrium</b><div class="row two"><div><label>Force (N)</label><input id="momentF" type="number" value="20"></div><div><label>Perpendicular distance (m)</label><input id="momentD" type="number" value="0.5"></div></div><button id="calcMoment" class="wide">Calculate moment</button><div id="momentResult" class="result"></div></div>
+<div class="subpanel"><b>Motion (constant acceleration)</b><div class="row two"><div><label>Initial velocity u</label><input id="motionU" type="number" value="0"></div><div><label>Acceleration a</label><input id="motionA" type="number" value="2"></div><div><label>Time t</label><input id="motionT" type="number" value="5"></div><div><label>Mass m (kg)</label><input id="motionM" type="number" value="3"></div></div><button id="calcMotion" class="wide">Calculate motion</button><div id="motionResult" class="result"></div></div></div>
+<div class="modecontent" id="mode-solver"><h2>Mathematical input</h2><div class="field"><label>Object to construct</label><select id="inputType"><option value="point">Point (x,y,z)</option><option value="line">Line (point + direction)</option><option value="plane">Plane (point + normal)</option><option value="vector">Vector (start + direction)</option></select></div>
+<div id="inputPoint"><div class="field"><label>Name</label><input id="inName" value="A"></div><div class="row"><div><label>X</label><input id="ix" type="number" value="1"></div><div><label>Y</label><input id="iy" type="number" value="1"></div><div><label>Z</label><input id="iz" type="number" value="1"></div></div></div>
+<div id="inputLine" class="hidden"><div class="field"><label>Name</label><input id="lineName" value="L1"></div><div class="row"><div><label>Point x</label><input id="lpx" type="number" value="0"></div><div><label>Point y</label><input id="lpy" type="number" value="0"></div><div><label>Point z</label><input id="lpz" type="number" value="0"></div></div><div class="row"><div><label>Dir x</label><input id="ldx" type="number" value="1"></div><div><label>Dir y</label><input id="ldy" type="number" value="1"></div><div><label>Dir z</label><input id="ldz" type="number" value="0"></div></div></div>
+<div id="inputPlane" class="hidden"><div class="field"><label>Name</label><input id="planeName" value="P1"></div><div class="row"><div><label>Point x</label><input id="ppx" type="number" value="0"></div><div><label>Point y</label><input id="ppy" type="number" value="0"></div><div><label>Point z</label><input id="ppz" type="number" value="0"></div></div><div class="row"><div><label>Normal x</label><input id="pnx" type="number" value="0"></div><div><label>Normal y</label><input id="pny" type="number" value="0"></div><div><label>Normal z</label><input id="pnz" type="number" value="1"></div></div></div>
+<div id="inputVector" class="hidden"><div class="field"><label>Name</label><input id="vecName" value="v"></div><div class="row"><div><label>Start x</label><input id="vsx" type="number" value="0"></div><div><label>Start y</label><input id="vsy" type="number" value="0"></div><div><label>Start z</label><input id="vsz" type="number" value="0"></div></div><div class="row"><div><label>Dir x</label><input id="vex" type="number" value="1"></div><div><label>Dir y</label><input id="vey" type="number" value="0"></div><div><label>Dir z</label><input id="vez" type="number" value="0"></div></div></div>
+<button id="createInput" class="wide">Create from mathematical input</button><div id="inputResult" class="result">Provide values to construct an object.</div>
+<div class="section"><h2>Quick calculations</h2><div class="field"><label>Calculation</label><select id="quickCalc"><option value="distance">Distance between two points</option><option value="dot">Dot product</option><option value="cross">Cross product</option><option value="angle">Angle between vectors</option><option value="plane">Plane equation from point + normal</option><option value="line">Line equation from point + direction</option></select></div><div class="row three"><div><label>x₁ / a₁</label><input id="qa" type="number" value="1"></div><div><label>y₁ / a₂</label><input id="qb" type="number" value="2"></div><div><label>z₁ / a₃</label><input id="qc" type="number" value="3"></div></div><div class="row three"><div><label>x₂ / b₁</label><input id="qd" type="number" value="4"></div><div><label>y₂ / b₂</label><input id="qe" type="number" value="5"></div><div><label>z₂ / b₃</label><input id="qf" type="number" value="6"></div></div><button id="runQuick" class="wide">Calculate</button><div id="quickResult" class="result"></div></div>
+<div class="section"><h2>Problem input</h2><div class="field"><label>Problem statement</label><textarea id="problemText" rows="4" placeholder="Paste the problem text here"></textarea></div><div class="field"><label>Problem image (preview only)</label><input id="problemImage" type="file" accept="image/*"></div><img id="problemPreview" class="hidden" alt="Problem preview" style="max-width:100%;border-radius:8px;margin-top:6px"><button id="extractText" class="wide">Capture problem text</button><div id="problemResult" class="result">Paste the problem statement, then press Capture.</div></div>
+</div>
+</aside>
+<main class="panel stage">
+<div class="stagebar"><strong id="workspaceTitle">3D Construction Workspace</strong><div class="actions"><button id="viewXY">Top</button><button id="viewXZ">Front</button><button id="viewYZ">Side</button><button id="showGrid">Grid: ON</button><button id="showAxes">Axes: ON</button></div></div>
+<div id="scene" aria-label="Interactive 3D geometry workspace"></div><div class="status"><span id="statusText">Loading 3D engine…</span><span>Drag: orbit · Scroll: zoom · Right drag: pan</span></div>
+</main>
+<aside class="panel right"><div><h2>Selected object</h2><div id="selectedInfo" class="result">Nothing selected. Choose a tool, enter coordinates, then create the object.</div><div id="editPanel" class="hidden"><div class="field"><label>Object name</label><input id="editName"></div><div class="row two"><div><label>Color</label><input id="editColor" type="color" value="#67e3c0"></div><div><label>Visibility</label><select id="editVisible"><option value="true">Visible</option><option value="false">Hidden</option></select></div></div><button id="applyEdit" class="wide">Apply changes</button><button id="deleteSelected" class="wide danger">Delete selected</button></div></div>
+<div class="section"><h2>Object properties</h2><div id="properties" class="result">Properties and equations appear when you select an object.</div></div>
+<div class="section"><h2>Scene tools</h2><div class="tools"><button id="duplicateBtn">Duplicate</button><button id="hideBtn">Show / Hide</button><button id="fitBtn">Fit scene</button><button id="resetSceneBtn">Reset all</button></div><p class="hint">Use Save project to export the scene as a JSON file and Load project to reopen it.</p></div></aside>
+</div>
+<p class="footer">Spatial Lab · Educational interactive tool. Numerical calculations are local. AI recognition, cloud sync and full syllabus question-bank updates require connected services and are not represented as active offline features.</p>
+</div>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id), sceneHost=$('scene');
+/* ---------- tiny vector class (replaces THREE.Vector3) ---------- */
+class Vec3{
+ constructor(x=0,y=0,z=0){this.x=x;this.y=y;this.z=z}
+ clone(){return new Vec3(this.x,this.y,this.z)}
+ copy(v){this.x=v.x;this.y=v.y;this.z=v.z;return this}
+ add(v){this.x+=v.x;this.y+=v.y;this.z+=v.z;return this}
+ sub(v){this.x-=v.x;this.y-=v.y;this.z-=v.z;return this}
+ multiplyScalar(s){this.x*=s;this.y*=s;this.z*=s;return this}
+ addScaledVector(v,s){this.x+=v.x*s;this.y+=v.y*s;this.z+=v.z*s;return this}
+ dot(v){return this.x*v.x+this.y*v.y+this.z*v.z}
+ cross(v){const x=this.y*v.z-this.z*v.y,y=this.z*v.x-this.x*v.z,z=this.x*v.y-this.y*v.x;this.x=x;this.y=y;this.z=z;return this}
+ length(){return Math.hypot(this.x,this.y,this.z)}
+ normalize(){const l=this.length()||1;return this.multiplyScalar(1/l)}
+ distanceTo(v){return Math.hypot(this.x-v.x,this.y-v.y,this.z-v.z)}
+ toArray(){return [this.x,this.y,this.z]}
+}
+let objects=[],selected=null,tool='select',pending=[],undoStack=[],redoStack=[],labelsOn=true,gridOn=true,axesOn=true,serial=1,restoring=false;
+const V=(x=0,y=0,z=0)=>new Vec3(+x||0,+y||0,+z||0), fmt=n=>Number(n).toFixed(3).replace(/\.?0+$/,'')||'0', esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const scene={add(){},remove(){}};
+
+/* ---------- colours ---------- */
+const hex=h=>{h=String(h||'#67e3c0').replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');return[parseInt(h.slice(0,2),16)||0,parseInt(h.slice(2,4),16)||0,parseInt(h.slice(4,6),16)||0]};
+const mix=c=>c.map(v=>v+(255-v)*.5);
+const rgba=(c,a=1,k=1)=>`rgba(${Math.min(255,c[0]*k)|0},${Math.min(255,c[1]*k)|0},${Math.min(255,c[2]*k)|0},${a})`;
+const numHex=n=>typeof n==='number'?'#'+n.toString(16).padStart(6,'0'):n;
+
+/* ---------- camera (orbit around a target, Z is up) ---------- */
+const cam={target:V(0,0,0),r:15,theta:0,phi:1,fov:48*Math.PI/180};
+const clampPhi=()=>{cam.phi=Math.max(.002,Math.min(Math.PI-.002,cam.phi))};
+function setCam(px,py,pz,tx=0,ty=0,tz=0){cam.target=V(tx,ty,tz);const d=V(px-tx,py-ty,pz-tz);cam.r=d.length()||1;cam.phi=Math.acos(Math.max(-1,Math.min(1,d.z/cam.r)));cam.theta=Math.atan2(d.x,d.y);clampPhi()}
+function basis(){const s=Math.sin(cam.phi),pos=V(cam.target.x+cam.r*s*Math.sin(cam.theta),cam.target.y+cam.r*s*Math.cos(cam.theta),cam.target.z+cam.r*Math.cos(cam.phi));
+ const f=cam.target.clone().sub(pos).normalize(),worldUp=V(0,0,1),right=worldUp.clone().cross(f).normalize(),up=f.clone().cross(right).normalize();return{pos,f,right,up}}
+
+/* ---------- canvas ---------- */
+let cv=null,ctx=null,W=0,H=0,DPR=1,B=null,F=1,hits=[];
+const NEAR=.1;
+const toCam=p=>{const r=p.clone().sub(B.pos);return[r.dot(B.right),r.dot(B.up),r.dot(B.f)]};
+const proj=c=>[W/2+c[0]/c[2]*F,H/2-c[1]/c[2]*F];
+function clipLine(a,b){if(a[2]<NEAR&&b[2]<NEAR)return null;
+ if(a[2]<NEAR){const t=(NEAR-a[2])/(b[2]-a[2]);a=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,NEAR]}
+ else if(b[2]<NEAR){const t=(NEAR-b[2])/(a[2]-b[2]);b=[b[0]+(a[0]-b[0])*t,b[1]+(a[1]-b[1])*t,NEAR]}
+ return[a,b]}
+function clipPoly(pts){const out=[];for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length],ai=a[2]>=NEAR,bi=b[2]>=NEAR;if(ai)out.push(a);if(ai!==bi){const t=(NEAR-a[2])/(b[2]-a[2]);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,NEAR])}}return out}
+const LIGHT=V(.45,.8,.55).normalize();
+
+function draw(){
+ if(!ctx||!W||!H)return;
+ B=basis();F=(H/2)/Math.tan(cam.fov/2);
+ ctx.setTransform(DPR,0,0,DPR,0,0);
+ const bg=ctx.createRadialGradient(W/2,H*.35,0,W/2,H*.35,Math.max(W,H)*.8);bg.addColorStop(0,'#1b2d4a');bg.addColorStop(1,'#09111f');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ ctx.lineCap='round';ctx.lineJoin='round';
+ const seg=(a,b,col,w)=>{const s=clipLine(toCam(a),toCam(b));if(!s)return null;const p=proj(s[0]),q=proj(s[1]);ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();return[p,q]};
+ const head=(p,q,col,len=11,half=4.5)=>{const dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy);if(l<2)return;const ux=dx/l,uy=dy/l;ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(q[0]-ux*len-uy*half,q[1]-uy*len+ux*half);ctx.lineTo(q[0]-ux*len+uy*half,q[1]-uy*len-ux*half);ctx.closePath();ctx.fill()};
+ const text=(t,x,y,col='#fff',size=13)=>{ctx.font='bold '+size+'px Arial,sans-serif';ctx.lineWidth=3;ctx.strokeStyle='rgba(9,17,31,.85)';ctx.strokeText(t,x,y);ctx.fillStyle=col;ctx.fillText(t,x,y)};
+ /* grid */
+ if(gridOn){for(let i=-20;i<=20;i++){const col=i===0?'#58708f':'#263750';seg(V(i,-20,0),V(i,20,0),col,1);seg(V(-20,i,0),V(20,i,0),col,1)}}
+ /* axes */
+ const axisLabels=[];
+ if(axesOn){[['X',V(1,0,0),'#ff6868'],['X′',V(-1,0,0),'#ffaaaa'],['Y',V(0,1,0),'#6ee6a8'],['Y′',V(0,-1,0),'#b1f5cb'],['Z',V(0,0,1),'#75aaff'],['Z′',V(0,0,-1),'#b4d0ff']].forEach(([n,d,col])=>{
+  const s=seg(d.clone().multiplyScalar(-999),d.clone().multiplyScalar(999),col,2.5);if(s)head(s[0],s[1],col,12,5);
+  const c=toCam(d.clone().multiplyScalar(1005));if(c[2]>NEAR){const p=proj(c);axisLabels.push([n,p[0]-6,p[1]+4])}})}
+ /* collect object primitives */
+ const L=[],P=[],D=[],T=[],AH=[];
+ for(const o of objects){const g=o.group;if(!g.visible)continue;
+  const sel=o===selected,base=hex(o.data.color),edge=mix(base);
+  for(const pr of g.prims){
+   if(pr.k==='line'||pr.k==='arrow'){
+    const a=pr.k==='arrow'?pr.p:pr.a,b=pr.k==='arrow'?pr.p.clone().add(pr.d):pr.b;
+    const s=clipLine(toCam(a),toCam(b));if(!s)continue;const p=proj(s[0]),q=proj(s[1]);
+    const col=pr.k==='arrow'?rgba(base,1):pr.role==='wire'?rgba(edge,.4):pr.role==='edge'?rgba(edge,.95):rgba(base,1);
+    const w=(pr.k==='arrow'?3:pr.role==='wire'?1:pr.role==='edge'?1.6:2.4)+(sel?1.6:0);
+    L.push({p,q,z:(s[0][2]+s[1][2])/2,col,w,o});
+    if(pr.k==='arrow'&&clipLine(toCam(a),toCam(b))&&toCam(b)[2]>NEAR)AH.push({p,q,col,o});
+   }else if(pr.k==='poly'){
+    let n=pr.pts[1].clone().sub(pr.pts[0]).cross(pr.pts[2].clone().sub(pr.pts[0]));const nl=n.length();const sh=nl<1e-9?1:.55+.45*Math.abs(n.multiplyScalar(1/nl).dot(LIGHT));
+    const cs=clipPoly(pr.pts.map(toCam));if(cs.length<3)continue;
+    P.push({pts:cs.map(proj),z:cs.reduce((a,c)=>a+c[2],0)/cs.length,fill:rgba(base,pr.a,sh*1.15),o});
+   }else if(pr.k==='dot'){
+    const c=toCam(pr.p);if(c[2]<NEAR)continue;const p=proj(c);
+    D.push({x:p[0],y:p[1],r:Math.max(3.5,Math.min(14,pr.r*F/c[2])),col:pr.role==='vertex'?'#ffc477':rgba(base,1),z:c[2],o});
+   }else if(pr.k==='label'){
+    const c=toCam(pr.p);if(c[2]<NEAR)continue;const p=proj(c);T.push({t:pr.text,x:p[0]+8,y:p[1]-8,z:c[2],o});
+   }
+  }}
+ hits=[];
+ P.sort((a,b)=>b.z-a.z).forEach(f=>{ctx.fillStyle=f.fill;ctx.beginPath();f.pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();if(f.o===selected){ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=1.5;ctx.stroke()}hits.push({t:'poly',pts:f.pts,z:f.z,o:f.o})});
+ L.sort((a,b)=>b.z-a.z).forEach(l=>{ctx.strokeStyle=l.col;ctx.lineWidth=l.w;ctx.beginPath();ctx.moveTo(l.p[0],l.p[1]);ctx.lineTo(l.q[0],l.q[1]);ctx.stroke();hits.push({t:'seg',p:l.p,q:l.q,w:l.w,o:l.o})});
+ AH.forEach(a=>head(a.p,a.q,a.col,13,5.5));
+ D.sort((a,b)=>b.z-a.z).forEach(d=>{ctx.fillStyle=d.col;ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,Math.PI*2);ctx.fill();if(d.o===selected){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(d.x,d.y,d.r+3,0,Math.PI*2);ctx.stroke()}hits.push({t:'dot',x:d.x,y:d.y,r:d.r,o:d.o})});
+ if(labelsOn)T.sort((a,b)=>b.z-a.z).forEach(l=>text(l.t,l.x,l.y));
+ axisLabels.forEach(a=>text(a[0],a[1],a[2],'#fff',14));
+}
+function distSeg(x,y,p,q){const dx=q[0]-p[0],dy=q[1]-p[1],l2=dx*dx+dy*dy;let t=l2?((x-p[0])*dx+(y-p[1])*dy)/l2:0;t=Math.max(0,Math.min(1,t));return Math.hypot(x-(p[0]+t*dx),y-(p[1]+t*dy))}
+function inPoly(x,y,pts){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const a=pts[i],b=pts[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+function pick(x,y){let best=null,bs=1e9;
+ for(const h of hits){let s=1e9;
+  if(h.t==='dot'){const d=Math.hypot(x-h.x,y-h.y)-h.r;if(d<=7)s=Math.max(d,0)}
+  else if(h.t==='seg'){const d=distSeg(x,y,h.p,h.q);if(d<=7)s=d}
+  else if(h.t==='poly'&&inPoly(x,y,h.pts))s=20+h.z*.01;
+  if(s<bs){bs=s;best=h.o}}
+ return best}
+function animate(){requestAnimationFrame(animate);draw()}
+function resize(){if(!cv)return;const w=sceneHost.clientWidth,h=sceneHost.clientHeight;if(!w||!h)return;DPR=Math.min(window.devicePixelRatio||1,2);W=w;H=h;cv.width=Math.round(w*DPR);cv.height=Math.round(h*DPR);cv.style.width=w+'px';cv.style.height=h+'px';draw()}
+
+/* ---------- mouse / touch controls ---------- */
+function attachControls(){
+ const ptr=new Map();let downPos=null,moved=false,lastPinch=0;
+ const pinch=()=>{const a=[...ptr.values()];return a.length<2?0:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)};
+ const orbit=(dx,dy)=>{cam.theta-=dx*.008;cam.phi-=dy*.008;clampPhi()};
+ const pan=(dx,dy)=>{const s=2*cam.r*Math.tan(cam.fov/2)/H,b=basis();cam.target.addScaledVector(b.right,-dx*s).addScaledVector(b.up,dy*s)};
+ const zoom=f=>{cam.r=Math.max(1.5,Math.min(150,cam.r*f))};
+ cv.addEventListener('contextmenu',e=>e.preventDefault());
+ cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}ptr.set(e.pointerId,{x:e.clientX,y:e.clientY,btn:e.button,shift:e.shiftKey});if(ptr.size===1){downPos=[e.clientX,e.clientY];moved=false}else{moved=true;lastPinch=pinch()}});
+ cv.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+  if(ptr.size===1){if(!moved&&Math.hypot(e.clientX-downPos[0],e.clientY-downPos[1])>5)moved=true;if(moved){(p.btn===2||p.btn===1||p.shift)?pan(dx,dy):orbit(dx,dy)}}
+  else if(ptr.size===2){const d=pinch();if(lastPinch&&d)zoom(lastPinch/d);lastPinch=d;pan(dx/2,dy/2)}});
+ const up=e=>{const p=ptr.get(e.pointerId);if(!p)return;ptr.delete(e.pointerId);lastPinch=0;
+  if(e.type==='pointerup'&&!moved&&p.btn===0&&ptr.size===0){const r=cv.getBoundingClientRect();selectObj(pick(e.clientX-r.left,e.clientY-r.top))}};
+ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.0015))},{passive:false});
+}
+function init(){
+ cv=document.createElement('canvas');ctx=cv.getContext&&cv.getContext('2d');
+ if(!ctx){$('statusText').textContent='This browser cannot draw the 3D view (Canvas 2D is not available).';return}
+ sceneHost.appendChild(cv);setCam(9,8,11);attachControls();
+ window.addEventListener('resize',resize);if(window.ResizeObserver)new ResizeObserver(resize).observe(sceneHost);
+ resize();animate();
+ $('statusText').textContent='3D engine ready · Enter coordinates, then press Create in 3D.';
+}
+
+/* ---------- object builders ---------- */
+const G=()=>({visible:true,prims:[],userData:{}});
+function snap(){undoStack.push(JSON.stringify(objects.map(o=>o.data)));if(undoStack.length>50)undoStack.shift();redoStack=[]}
+function register(group,data){group.userData.objectId=data.id;objects.push({group,data});refresh();return data}
+function addLabel(g,text,p){g.prims.push({k:'label',p:p.clone(),text})}
+function addPoint(p,name){snap();let id='o'+serial++,g=G();g.prims.push({k:'dot',p:p.clone(),r:.095});const d={id,type:'point',name:name||'P'+serial,p:p.toArray(),color:'#ffc477'};addLabel(g,d.name,p);register(g,d);return d}
+function lineGroup(p,d,type){let len=type==='segment'?d.length():type==='ray'?12:24,dir=d.clone().normalize(),start=type==='line'?p.clone().addScaledVector(dir,-len/2):p.clone(),end=start.clone().addScaledVector(dir,len);let g=G();g.prims.push({k:'line',a:start,b:end,role:'main'});return g}
+function addLine(p,d,type='line',name){if(d.length()<1e-8){alert('Direction vector cannot be zero.');return}snap();let id='o'+serial++,g=lineGroup(p,d,type),data={id,type,name:name||'L'+serial,p:p.toArray(),d:d.toArray(),color:'#67e3c0'};addLabel(g,data.name,p);register(g,data);return data}
+function addPlane(p,n,name){if(n.length()<1e-8){alert('Normal vector cannot be zero.');return}snap();let id='o'+serial++,g=G(),nn=n.clone().normalize(),h=Math.abs(nn.z)<.9?V(0,0,1):V(1,0,0),u=nn.clone().cross(h).normalize(),v=nn.clone().cross(u).normalize(),s=4.5;
+ const c=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>p.clone().addScaledVector(u,a*s).addScaledVector(v,b*s));
+ g.prims.push({k:'poly',pts:c,a:.28});for(let i=0;i<4;i++)g.prims.push({k:'line',a:c[i],b:c[(i+1)%4],role:'edge'});
+ let data={id,type:'plane',name:name||'P'+serial,p:p.toArray(),n:n.toArray(),color:'#78a9ff'};addLabel(g,data.name,p);register(g,data);return data}
+function addVector(p,d,name,color=0xffc477){if(d.length()<1e-8){alert('Vector cannot be zero.');return}snap();let g=G();g.prims.push({k:'arrow',p:p.clone(),d:d.clone()});let data={id:'o'+serial++,type:'vector',name:name||'v'+serial,p:p.toArray(),d:d.toArray(),color:numHex(color)};addLabel(g,data.name,p);register(g,data);return data}
+function sphereMesh(g,c,r){const LA=14,LO=24,pt=(i,j)=>{const th=Math.PI*i/LA,ph=2*Math.PI*j/LO;return V(c.x+r*Math.sin(th)*Math.cos(ph),c.y+r*Math.cos(th),c.z+r*Math.sin(th)*Math.sin(ph))};
+ for(let i=0;i<LA;i++)for(let j=0;j<LO;j++)g.prims.push({k:'poly',pts:[pt(i,j),pt(i,j+1),pt(i+1,j+1),pt(i+1,j)],a:.62});
+ for(let i=1;i<LA;i++)for(let j=0;j<LO;j++)g.prims.push({k:'line',a:pt(i,j),b:pt(i,j+1),role:'wire'});
+ for(let j=0;j<LO;j+=2)for(let i=0;i<LA;i++)g.prims.push({k:'line',a:pt(i,j),b:pt(i+1,j),role:'wire'})}
+function tubeMesh(g,type,base,tip,r){const ax=tip.clone().sub(base),n=ax.clone().normalize(),h=Math.abs(n.z)<.9?V(0,0,1):V(1,0,0),u=n.clone().cross(h).normalize(),v=n.clone().cross(u).normalize(),N=32;
+ const ring=(c,k)=>{const a=2*Math.PI*k/N;return c.clone().addScaledVector(u,Math.cos(a)*r).addScaledVector(v,Math.sin(a)*r)};
+ for(let k=0;k<N;k++){const b0=ring(base,k),b1=ring(base,k+1);
+  g.prims.push({k:'poly',pts:[base.clone(),b0,b1],a:.72},{k:'line',a:b0,b:b1,role:'edge'});
+  if(type==='cylinder'){const t0=ring(tip,k),t1=ring(tip,k+1);g.prims.push({k:'poly',pts:[b0,b1,t1,t0],a:.72},{k:'poly',pts:[tip.clone(),t0,t1],a:.72},{k:'line',a:t0,b:t1,role:'edge'});if(k%4===0)g.prims.push({k:'line',a:b0,b:t0,role:'wire'})}
+  else{g.prims.push({k:'poly',pts:[b0,b1,tip.clone()],a:.72});if(k%4===0)g.prims.push({k:'line',a:b0,b:tip.clone(),role:'wire'})}}}
+function addSolid(type,points,dims=[2,2,2]){
+ snap();
+ let g=G(),center=V(0,0,0);
+ if(type==='sphere'){
+  center=points[0].clone();sphereMesh(g,center,dims[0]);
+  const data={id:'o'+serial++,type:'sphere',name:'Sphere '+serial,p:center.toArray(),points:points.map(p=>p.toArray()),dims,color:'#67e3c0'};
+  addLabel(g,data.name,center);register(g,data);return data;
+ } else if(type==='cylinder'||type==='cone'){
+  let base=points[0].clone(),tip=points[1].clone();
+  if(tip.clone().sub(base).length()<1e-8){alert('The two axis points must be different.');return}
+  center=base.clone().add(tip).multiplyScalar(.5);tubeMesh(g,type,base,tip,dims[0]);
+  let data={id:'o'+serial++,type,name:type[0].toUpperCase()+type.slice(1)+serial,p:base.toArray(),points:points.map(p=>p.toArray()),dims,color:'#67e3c0'};addLabel(g,data.name,center);register(g,data);return data;
+ } else {
+  let verts=points.map(p=>p.clone());
+  let faces=type==='cube'||type==='cuboid'?[[0,3,2,1],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]]:
+   type==='pyramid'?[[0,1,2,3],[0,4,1],[1,4,2],[2,4,3],[3,4,0]]:
+   [[0,2,1],[3,4,5],[0,1,4,3],[1,2,5,4],[2,0,3,5]];
+  faces.forEach(face=>{g.prims.push({k:'poly',pts:face.map(k=>verts[k]),a:.72});for(let i=0;i<face.length;i++)g.prims.push({k:'line',a:verts[face[i]],b:verts[face[(i+1)%face.length]],role:'edge'})});
+  center=verts.reduce((a,b)=>a.add(b),V()).multiplyScalar(1/verts.length);
+  verts.forEach((v,i)=>{g.prims.push({k:'dot',p:v.clone(),r:.055,role:'vertex'});addLabel(g,'P'+(i+1),v)});
+ }
+ let data={id:'o'+serial++,type,name:type[0].toUpperCase()+type.slice(1)+serial,p:center.toArray(),points:points.map(p=>p.toArray()),dims,color:'#67e3c0'};
+ addLabel(g,data.name,center);register(g,data);return data
+}
+
+function rebuild(data){
+ const wasRestoring=restoring;restoring=true;
+ try{
+  if(data.type==='point')return addPoint(V(...data.p),data.name);
+  if(['line','segment','ray'].includes(data.type))return addLine(V(...data.p),V(...data.d),data.type,data.name);
+  if(data.type==='plane')return addPlane(V(...data.p),V(...data.n),data.name);
+  if(data.type==='vector')return addVector(V(...data.p),V(...data.d),data.name);
+  return addSolid(data.type,(data.points||[data.p]).map(p=>V(...p)),data.dims||[2,2,2]);
+ }finally{restoring=wasRestoring}
+}
+function refresh(){let list=$('objectList');list.innerHTML=objects.length?objects.map(o=>`<div class="obj ${selected===o?'selected':''}"><span>${esc(o.data.name)} <small class="muted">(${o.data.type})</small></span><button data-id="${o.data.id}">Select</button></div>`).join(''):'<span class="muted">No objects yet</span>';list.querySelectorAll('button').forEach(b=>b.onclick=()=>selectObj(objects.find(o=>o.data.id===b.dataset.id)));['relA','relB'].forEach(id=>{let s=$(id),old=s.value;s.innerHTML=objects.map(o=>`<option value="${o.data.id}">${esc(o.data.name)} — ${o.data.type}</option>`).join('');if(objects.some(o=>o.data.id===old))s.value=old});updateSelected()}
+function selectObj(o){selected=o||null;refresh()}
+function updateSelected(){let info=$('selectedInfo'),prop=$('properties'),edit=$('editPanel');if(!selected){info.textContent='Nothing selected.';prop.textContent='Select an object to see its properties.';edit.classList.add('hidden');return}let d=selected.data;edit.classList.remove('hidden');$('editName').value=d.name;$('editColor').value=d.color||'#67e3c0';$('editVisible').value=selected.group.visible?'true':'false';info.textContent=`${d.name} · ${d.type}`;prop.textContent=describe(d)}
+function describe(d){if(d.type==='point')return `Position: (${d.p.map(fmt).join(', ')})`;if(['line','segment','ray','vector'].includes(d.type)){let p=V(...d.p),v=V(...d.d);return `Position: (${d.p.map(fmt).join(', ')})\nDirection: (${d.d.map(fmt).join(', ')})\nMagnitude: ${fmt(v.length())}\n${d.type==='vector'?'Vector':'Equation'}: r = (${d.p.map(fmt).join(', ')}) + t(${d.d.map(fmt).join(', ')})`}if(d.type==='plane'){let p=V(...d.p),n=V(...d.n),c=n.dot(p);return `Point: (${d.p.map(fmt).join(', ')})\nNormal: (${d.n.map(fmt).join(', ')})\nPlane equation: ${fmt(n.x)}x + ${fmt(n.y)}y + ${fmt(n.z)}z = ${fmt(c)}`}return `Centre: (${d.p.map(fmt).join(', ')})\nDimensions: ${(d.dims||[]).join(' × ')}`}
+function setTool(t){tool=t;pending=[];document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===t));$('toolHint').textContent=({select:'Select an existing object in the 3D workspace.',point:'Enter the point coordinates below, then press Create in 3D.',line:'Enter two points below to define the line.',segment:'Enter both endpoints below to define the segment.',ray:'Enter the start point and a second point to define the ray direction.',plane:'Enter three non-collinear points below to define the plane.',vector:'Enter the start and end points below to define the vector.',cube:'Enter all 8 vertices below before creating the cube.',cuboid:'Enter all 8 vertices below before creating the cuboid.',sphere:'Enter the center and radius below.',cylinder:'Enter both axis-center points and the radius below.',cone:'Enter the base center, apex and radius below.',pyramid:'Enter the four base vertices and apex below.',prism:'Enter all 6 vertices below before creating the prism.'})[t]}
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
+$('gridBtn').onclick=$('showGrid').onclick=()=>{gridOn=!gridOn;$('gridBtn').textContent=$('showGrid').textContent='Grid: '+(gridOn?'ON':'OFF')};
+$('axesBtn').onclick=$('showAxes').onclick=()=>{axesOn=!axesOn;$('axesBtn').textContent=$('showAxes').textContent='Axes: '+(axesOn?'ON':'OFF')};
+$('labelsBtn').onclick=()=>{labelsOn=!labelsOn;$('labelsBtn').textContent='Labels: '+(labelsOn?'ON':'OFF')};
+$('homeBtn').onclick=$('fitBtn').onclick=()=>setCam(9,8,11);
+$('viewXY').onclick=()=>setCam(0,0,15);$('viewXZ').onclick=()=>setCam(0,15,0.001);$('viewYZ').onclick=()=>setCam(15,0,0);
+$('clearBtn').onclick=$('resetSceneBtn').onclick=()=>{snap();objects.forEach(o=>scene.remove(o.group));objects=[];selected=null;refresh()};
+$('undoBtn').onclick=()=>{if(!undoStack.length)return;redoStack.push(JSON.stringify(objects.map(o=>o.data)));let state=JSON.parse(undoStack.pop());objects.forEach(o=>scene.remove(o.group));objects=[];selected=null;state.forEach(rebuild);refresh()};
+$('redoBtn').onclick=()=>{if(!redoStack.length)return;undoStack.push(JSON.stringify(objects.map(o=>o.data)));let state=JSON.parse(redoStack.pop());objects.forEach(o=>scene.remove(o.group));objects=[];state.forEach(rebuild);refresh()};
+$('applyEdit').onclick=()=>{if(!selected)return;selected.data.name=$('editName').value||selected.data.name;selected.data.color=$('editColor').value;selected.group.visible=$('editVisible').value==='true';refresh()};
+$('deleteSelected').onclick=()=>{if(!selected)return;snap();scene.remove(selected.group);objects=objects.filter(o=>o!==selected);selected=null;refresh()};
+$('duplicateBtn').onclick=()=>{if(selected){let d=JSON.parse(JSON.stringify(selected.data));d.id='o'+serial++;d.name+=' copy';d.p=d.p.map((x,i)=>x+(i===0?1:0));rebuild(d)}};
+$('hideBtn').onclick=()=>{if(selected){selected.group.visible=!selected.group.visible;$('editVisible').value=String(selected.group.visible)}};
+$('createInput').onclick=()=>{let t=$('inputType').value,d;if(t==='point')d=addPoint(V($('ix').value,$('iy').value,$('iz').value),$('inName').value);if(t==='line')d=addLine(V($('lpx').value,$('lpy').value,$('lpz').value),V($('ldx').value,$('ldy').value,$('ldz').value),'line',$('lineName').value);if(t==='plane')d=addPlane(V($('ppx').value,$('ppy').value,$('ppz').value),V($('pnx').value,$('pny').value,$('pnz').value),$('planeName').value);if(t==='vector')d=addVector(V($('vsx').value,$('vsy').value,$('vsz').value),V($('vex').value,$('vey').value,$('vez').value),$('vecName').value);$('inputResult').textContent=d?describe(d):'Check the entered values.'};
+$('inputType').onchange=()=>{['Point','Line','Plane','Vector'].forEach(x=>$('input'+x).classList.toggle('hidden',$('inputType').value!==x.toLowerCase()))};
+function analyze(a,b){let A=a.data,B=b.data,ta=A.type,tb=B.type,out='';const isLine=t=>['line','segment','ray'].includes(t),isPoint=t=>t==='point';if(isLine(ta)&&isLine(tb)){let p=V(...A.p),u=V(...A.d),q=V(...B.p),v=V(...B.d),cross=u.clone().cross(v),dist=Math.abs(q.clone().sub(p).dot(cross.clone().normalize()));if(cross.length()<1e-8)out=`${p.clone().sub(q).cross(u).length()<1e-7?'Coincident':'Parallel'} lines\nShortest distance: ${fmt(p.clone().sub(q).cross(u).length()/u.length())}`;else{let coplanar=Math.abs(q.clone().sub(p).dot(cross))<1e-7;out=`${coplanar?'Intersecting':'Skew'} lines\nShortest distance: ${fmt(dist)}\nAngle: ${fmt(Math.acos(Math.min(1,Math.abs(u.dot(v))/(u.length()*v.length())))*180/Math.PI)}°`}}else if(isLine(ta)&&tb==='plane'||ta==='plane'&&isLine(tb)){let L=isLine(ta)?A:B,P=ta==='plane'?A:B,p=V(...L.p),u=V(...L.d),q=V(...P.p),n=V(...P.n),den=n.dot(u),num=n.dot(q.clone().sub(p));out=Math.abs(den)<1e-8?`Line is ${Math.abs(num)<1e-8?'contained in':'parallel to'} plane`:`Line intersects plane at (${p.clone().addScaledVector(u,num/den).toArray().map(fmt).join(', ')})`}else if(ta==='plane'&&tb==='plane'){let n=V(...A.n),m=V(...B.n),cross=n.clone().cross(m);out=cross.length()<1e-8?(Math.abs(n.dot(V(...B.p).sub(V(...A.p))))<1e-7?'Coincident planes':'Parallel planes'):`Intersecting planes\nIntersection line direction: (${cross.toArray().map(fmt).join(', ')})\nAngle: ${fmt(Math.acos(Math.min(1,Math.abs(n.dot(m))/(n.length()*m.length())))*180/Math.PI)}°`}else if(isPoint(ta)&&isPoint(tb)){let v=V(...B.p).sub(V(...A.p));out=`Distance = ${fmt(v.length())}\nDirection vector = (${v.toArray().map(fmt).join(', ')})`}else if(isPoint(ta)&&isLine(tb)||isLine(ta)&&isPoint(tb)){let P=isPoint(ta)?A:B,L=isLine(ta)?A:B,p=V(...P.p),q=V(...L.p),u=V(...L.d),d=p.clone().sub(q).cross(u).length()/u.length();out=`Point-to-line distance = ${fmt(d)}\n${d<1e-7?'Point lies on line':'Point is not on line'}`}else if(isPoint(ta)&&tb==='plane'||ta==='plane'&&isPoint(tb)){let P=isPoint(ta)?A:B,Q=ta==='plane'?A:B,p=V(...P.p),q=V(...Q.p),n=V(...Q.n),d=n.dot(p.clone().sub(q))/n.length();out=`Point-to-plane distance = ${fmt(Math.abs(d))}\n${Math.abs(d)<1e-7?'Point lies on plane':'Point is not on plane'}`}else if(ta==='vector'&&tb==='vector'){let u=V(...A.d),v=V(...B.d);out=`Dot product = ${fmt(u.dot(v))}\nAngle = ${fmt(Math.acos(Math.max(-1,Math.min(1,u.dot(v)/(u.length()*v.length()))))*180/Math.PI)}°\n${u.clone().cross(v).length()<1e-7?'Parallel':Math.abs(u.dot(v))<1e-7?'Perpendicular':'Neither parallel nor perpendicular'}`}else out='This pair is not supported by the current analyzer. Try points, lines, planes or vectors.';return out}
+$('analyzeBtn').onclick=()=>{let a=objects.find(o=>o.data.id===$('relA').value),b=objects.find(o=>o.data.id===$('relB').value);$('relationResult').textContent=a&&b&&a!==b?analyze(a,b):'Choose two different objects.'};
+$('applyConstraint').onclick=()=>{let a=objects.find(o=>o.data.id===$('relA').value),b=objects.find(o=>o.data.id===$('relB').value);if(!a||!b){$('constraintResult').textContent='Create and select two suitable objects first.';return}let t=$('constraintType').value;let msg=analyze(a,b);$('constraintResult').textContent=`${t}\nCurrent geometry check:\n${msg}\n\nNote: this version checks the geometric condition; automatic dependency-driven constraint solving is not yet implemented.`};
+$('compareBtn').onclick=()=>{let a=objects.find(o=>o.data.id===$('relA').value),b=objects.find(o=>o.data.id===$('relB').value);$('compareResult').textContent=a&&b?`${a.data.name} (${a.data.type})\n${describe(a.data)}\n\n────────────\n\n${b.data.name} (${b.data.type})\n${describe(b.data)}`:'Choose two objects.'};
+$('runQuick').onclick=()=>{let a=V($('qa').value,$('qb').value,$('qc').value),b=V($('qd').value,$('qe').value,$('qf').value),t=$('quickCalc').value,r='';if(t==='distance')r=`Distance = |b − a| = ${fmt(a.distanceTo(b))}`;if(t==='dot')r=`a · b = ${fmt(a.dot(b))}`;if(t==='cross')r=`a × b = (${a.clone().cross(b).toArray().map(fmt).join(', ')})`;if(t==='angle')r=`θ = ${fmt(Math.acos(Math.max(-1,Math.min(1,a.dot(b)/(a.length()*b.length()))))*180/Math.PI)}°`;if(t==='plane')r=`Plane: ${fmt(a.x)}x + ${fmt(a.y)}y + ${fmt(a.z)}z = ${fmt(a.dot(b))} (second vector used as point)`;if(t==='line')r=`r = (${a.toArray().map(fmt).join(', ')}) + t(${b.toArray().map(fmt).join(', ')})`; $('quickResult').textContent=r};
+$('addForce').onclick=()=>{let f=V($('forceX').value,$('forceY').value,$('forceZ').value);addVector(V(0,0,0),f,'Force F',0xff8585);$('statusText').textContent=`Force vector added · magnitude ${fmt(f.length())} N`};
+$('calcIncline').onclick=()=>{let g=9.8,m=+$('mass').value,th=+$('incline').value*Math.PI/180,mu=+$('mu').value,w=m*g,n=w*Math.cos(th),parallel=w*Math.sin(th),fr=mu*n;$('inclineResult').textContent=`Weight W = mg = ${fmt(w)} N\nComponent down slope = mg sin θ = ${fmt(parallel)} N\nNormal reaction R = mg cos θ = ${fmt(n)} N\nLimiting/kinetic friction (μR) = ${fmt(fr)} N\nNet down-slope force (if sliding down) = ${fmt(parallel-fr)} N\nAssumption: no other applied forces; friction opposes the tendency of motion.`};
+$('calcMoment').onclick=()=>{$('momentResult').textContent=`Moment = Force × perpendicular distance\nM = ${fmt(+$('momentF').value*+$('momentD').value)} N·m`};
+$('calcMotion').onclick=()=>{let u=+$('motionU').value,a=+$('motionA').value,t=+$('motionT').value,m=+$('motionM').value,v=u+a*t,s=u*t+.5*a*t*t,F=m*a;$('motionResult').textContent=`v = u + at = ${fmt(v)}\ns = ut + ½at² = ${fmt(s)}\nF = ma = ${fmt(F)} N\nMomentum p = mv = ${fmt(m*v)} kg·m/s\nWork by net force = ΔKE = ½m(v² − u²) = ${fmt(.5*m*(v*v-u*u))} J`};
+$('problemImage').onchange=e=>{let f=e.target.files[0];if(f){$('problemPreview').src=URL.createObjectURL(f);$('problemPreview').classList.remove('hidden')}};$('extractText').onclick=()=>{$('problemResult').textContent=$('problemText').value.trim()?`Problem text captured:\n${$('problemText').value}\n\nNext: identify the given quantities, then use Smart Solver to enter coordinates/vectors and construct the diagram.`:'Paste the problem statement first. Image preview is available, but OCR/AI extraction is not connected.'};
+$('saveBtn').onclick=()=>{let data={app:'Spatial Lab',version:2,objects:objects.map(o=>o.data)};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='spatial-lab-project.json';a.click();URL.revokeObjectURL(a.href)};
+$('loadBtn').onclick=()=>$('fileLoad').click();$('fileLoad').onchange=e=>{let f=e.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{try{let d=JSON.parse(reader.result);objects.forEach(o=>scene.remove(o.group));objects=[];selected=null;(d.objects||[]).forEach(rebuild);$('statusText').textContent='Project loaded.'}catch(err){alert('Invalid project file.')}};reader.readAsText(f)};
+$('exportBtn').onclick=()=>{draw();let a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='spatial-lab-scene.png';a.click()};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.modecontent').forEach(x=>x.classList.toggle('active',x.id==='mode-'+b.dataset.mode));$('workspaceTitle').textContent=({geometry:'3D Construction Workspace',relations:'Relations & Constraints Workspace',mechanics:'Mechanics Visualization Workspace',solver:'Mathematical Solver Workspace'})[b.dataset.mode]});
+
+const coordSpecs={
+ point:{title:'Point coordinates',count:1,labels:['Point P'],type:'point'},
+ line:{title:'Line: enter two points',count:2,labels:['Point A','Point B'],type:'line'},
+ segment:{title:'Segment: enter two endpoints',count:2,labels:['Endpoint A','Endpoint B'],type:'segment'},
+ ray:{title:'Ray: enter start and direction point',count:2,labels:['Start A','Point B'],type:'ray'},
+ vector:{title:'Vector: enter start and end points',count:2,labels:['Start A','End B'],type:'vector'},
+ plane:{title:'Plane: enter three non-collinear points',count:3,labels:['Point A','Point B','Point C'],type:'plane'},
+ cube:{title:'Cube: enter all 8 vertices',count:8,labels:['P1 (bottom)','P2 (bottom)','P3 (bottom)','P4 (bottom)','P5 (top)','P6 (top)','P7 (top)','P8 (top)'],type:'cube'},
+ cuboid:{title:'Cuboid: enter all 8 vertices',count:8,labels:['P1 (bottom)','P2 (bottom)','P3 (bottom)','P4 (bottom)','P5 (top)','P6 (top)','P7 (top)','P8 (top)'],type:'cuboid'},
+ pyramid:{title:'Square pyramid: base 4 points + apex',count:5,labels:['Base P1','Base P2','Base P3','Base P4','Apex'],type:'pyramid'},
+ prism:{title:'Triangular prism: enter 6 vertices',count:6,labels:['Triangle A','Triangle B','Triangle C','Triangle A′','Triangle B′','Triangle C′'],type:'prism'},
+ sphere:{title:'Sphere: center + radius',count:1,labels:['Center O'],type:'sphere',extra:'radius'},
+ cylinder:{title:'Cylinder: base center + axis-end center + radius',count:2,labels:['Base center','Top center'],type:'cylinder',extra:'radius'},
+ cone:{title:'Cone: base center + apex + base radius',count:2,labels:['Base center','Apex'],type:'cone',extra:'radius'}
+};
+let activeBuilder='point';
+function renderCoordinateBuilder(){
+ const spec=coordSpecs[activeBuilder];$('builderTitle').textContent=spec.title;
+ let h='';
+ for(let i=0;i<spec.count;i++)h+=`<div class="field"><label>${spec.labels[i]}</label><div class="row three"><input type="number" step="any" placeholder="x" id="cx${i}" value="${i===1?2:i===2?2:i===3?0:i===4?0:i===5?2:i===6?2:i===7?0:0}"><input type="number" step="any" placeholder="y" id="cy${i}" value="${i===2||i===3?2:i===6||i===7?2:0}"><input type="number" step="any" placeholder="z" id="cz${i}" value="${i>=4?2:0}"></div></div>`;
+ if(spec.extra)h+=`<div class="field"><label>Radius</label><input type="number" id="shapeRadius" value="1.5" min="0.001" step="any"></div>`;
+ $('coordinateFields').innerHTML=h;
+ $('builderFeedback').textContent=`Enter ${spec.count} point${spec.count>1?'s':''}${spec.extra?' and the radius':''}. Then press Create in 3D.`;
+}
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{setTool(b.dataset.tool);activeBuilder=b.dataset.tool;renderCoordinateBuilder()});
+$('buildFromCoordinates').onclick=()=>{
+ const spec=coordSpecs[activeBuilder],pts=[];
+ for(let i=0;i<spec.count;i++){let x=$('cx'+i),y=$('cy'+i),z=$('cz'+i);if(!x||!y||!z||x.value===''||y.value===''||z.value===''){$('builderFeedback').textContent='Please fill in x, y and z for every point.';return}pts.push(V(x.value,y.value,z.value))}
+ let result;
+ if(spec.type==='point')result=addPoint(pts[0]);
+ else if(['line','segment','ray'].includes(spec.type)){let d=pts[1].clone().sub(pts[0]);if(d.length()<1e-8){$('builderFeedback').textContent='The two points must be different.';return}result=addLine(pts[0],d,spec.type)}
+ else if(spec.type==='vector'){let d=pts[1].clone().sub(pts[0]);if(d.length()<1e-8){$('builderFeedback').textContent='Start and end points must be different.';return}result=addVector(pts[0],d)}
+ else if(spec.type==='plane'){let n=pts[1].clone().sub(pts[0]).cross(pts[2].clone().sub(pts[0]));if(n.length()<1e-8){$('builderFeedback').textContent='The three points must not lie on one straight line.';return}result=addPlane(pts[0],n)}
+ else if(['sphere','cylinder','cone'].includes(spec.type)){let r=+$('shapeRadius').value;if(!(r>0)){$('builderFeedback').textContent='Radius must be greater than zero.';return}if(spec.type!=='sphere'&&pts[0].distanceTo(pts[1])<1e-8){$('builderFeedback').textContent='The two axis points must be different.';return}result=addSolid(spec.type,pts,[r,r,r])}
+ else {
+  const required={cube:8,cuboid:8,pyramid:5,prism:6}[spec.type];
+  if(pts.length!==required){$('builderFeedback').textContent=`This shape needs exactly ${required} vertices.`;return}
+  if(spec.type==='cube'||spec.type==='cuboid'){
+   const unique=new Set(pts.map(p=>p.toArray().map(v=>v.toFixed(8)).join(',')));
+   if(unique.size!==8){$('builderFeedback').textContent='All 8 vertices must be at different positions.';return}
+  }
+  result=addSolid(spec.type,pts);
+ }
+ if(result){selectObj(objects.find(o=>o.data.id===result.id));$('builderFeedback').textContent=`Created ${result.name} successfully. You can now select it, edit its color or hide it.`}
+};
+renderCoordinateBuilder();
+init();
+
+})();
+</script>
+</body></html>
